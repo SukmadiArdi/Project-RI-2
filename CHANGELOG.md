@@ -6,6 +6,31 @@ Format changelog ini mengacu pada prinsip [Keep a Changelog](https://keepachange
 
 ---
 
+## [1.0.0] - 2026-11-29
+
+### Fase 2: Implementasi Aplikasi Web UX-Driven (`Vite + React + TypeScript`)
+Dibangun berpandu penuh pada [`README.md`](./README.md), [`AGENTS.md`](./AGENTS.md), dan UX Skill [`.agents/skills/ux-quiz-clarity/`](./.agents/skills/ux-quiz-clarity/SKILL.md).
+
+#### Ditambahkan (Added)
+- **Domain State Machine & Waktu Server WIB (`src/domain/quizStatus.ts`):**
+  - *Single source of truth* `resolveQuizStatus()` yang menentukan status kuis berbasis simulasi **waktu server WIB** (independen dari jam perangkat).
+  - Transisi otomatis real-time tanpa refresh (`S6 → S1 → S3 → S4`) saat batas waktu buka/tutup terlewati.
+  - Verifikasi password menggunakan FNV-1a *digest* (`verifyQuizPassword`) sehingga teks password asli tidak pernah terekspos di DOM halaman detail kuis.
+- **Design System Tokens & Microcopy Baku (`src/constants/tokens.ts`, `src/constants/microcopy.ts`, `src/styles/app.css`):**
+  - 7 *semantic status tokens* ter-*double-coded* (warna + ikon SVG + label teks `≥ 14 px` di mobile).
+  - Kepatuhan WCAG AA (rasio kontras `≥ 4.5:1`, tombol nonaktif `#475569` pada `#FFFFFF`, target sentuh `≥ 44×44 px`, dukungan `@media (prefers-reduced-motion: reduce)`).
+  - Katalog *microcopy* Bahasa Indonesia persis Bagian 14 PRD tanpa istilah teknis Inggris Moodle.
+- **Implementasi Lengkap 9 Layar (`S1`–`S9`) & Hierarki Blok `B1`–`B7`:**
+  - `B1`–`B5` dioptimalkan agar terbaca utuh pada layar smartphone `360×640 px` tanpa scroll, dengan sidebar mata kuliah menjadi *slide-over drawer* pada `< 768 px`.
+  - `B6` instruksi dosen *collapsible* (default tertutup) dan `B7` bantuan *"Hubungi Dosen"* (draf pesan resmi siap salin), *"Kembali ke Mata Kuliah"*, serta **Riwayat Akses Resmi (`FR-08`)**.
+  - `S7` Dashboard & Halaman Mata Kuliah dengan filter per mata kuliah, badge konsisten, dan stempel waktu `"Status per HH.MM WIB"`.
+  - `S8` penanganan offline/gagal memuat dengan *skeleton loading* (`UXR-07`) dan pemulihan via tombol *"Coba Muat Ulang"*.
+  - `S9` modal konfirmasi pra-mulai berbasis `<dialog>` native dan simulasi sesi pengerjaan kuis pasca-konfirmasi.
+- **Pengujian Otomatis (`tests/quizStatus.test.ts`, `tests/App.test.tsx`):**
+  - Pengujian unit & integrasi Vitest + Testing Library untuk seluruh state `S1`–`S9`, transisi otomatis, password inline, dan aksesibilitas semantik (`<output>`, `<dialog>`, `<label>`).
+
+---
+
 ## [0.1.0] - 2026-11-29
 
 ### Fase 1: Setup Spesifikasi UX-Driven (PRD Only + UX Skill)
@@ -13,11 +38,6 @@ Format changelog ini mengacu pada prinsip [Keep a Changelog](https://keepachange
 
 #### Ditambahkan (Added)
 - **`README.md`**: Konversi lengkap dokumen `PRD_QuizClarity_LMS_UMM_v1.0.md` ke halaman utama repositori GitHub beserta peta navigasi dokumentasi Eksperimen B.
-- **`AGENTS.md`**: Aturan kerja dan instruksi arsitektural khusus untuk *AI Coding Agent* (urutan pembacaan dokumen, batasan Non-Goals, integritas akademik, dan *Definition of Done*).
-- **UX Skill Lengkap (`.agents/skills/ux-quiz-clarity/`):**
-  - `SKILL.md`: Panduan alur konstruksi terpandu UX-Driven untuk fitur Quiz Clarity LMS UMM.
-  - `references/UX-SPEC.md`: Spesifikasi *Information Architecture* (urutan blok B1–B7), *User Flow* (Happy Path, Failure Path, Offline), aturan *above-the-fold* viewport `360×640 px`, perilaku drawer `< 768 px`, dan detail 9 layar (`S1`–`S9`).
-  - `references/DESIGN-SYS.md`: Sistem desain dan *semantic design tokens* untuk 7 status (`status/open`, `closing-soon`, `closed`, `not-open-yet`, `no-attempt`, `password-required`, `unknown`), aturan *double-coding*, tipografi mobile, rasio kontras WCAG AA (`≥ 4.5:1`), dan target sentuh (`≥ 44×44 px`).
-  - `references/INTERACTION.md`: Spesifikasi *state machine* waktu server WIB, hitung mundur real-time & transisi otomatis tanpa *refresh*, validasi password *inline*, perilaku *skeleton loading* (`≤ 2 detik`), dan katalog *microcopy* baku Bahasa Indonesia.
-  - `references/ACCEPTANCE.md`: Matriks kriteria penerimaan *Given-When-Then* untuk FR-01 s.d. FR-08, UXR-01 s.d. UXR-08, User Stories US-01 s.d. US-07, validasi layar `S1`–`S9`, dan *quality gate* verifikasi.
-- **`CHANGELOG.md` & `.gitignore`**: Pencatatan riwayat versi dan konfigurasi pengabaian berkas build/dependensi.
+- **`AGENTS.md`**: Aturan kerja dan instruksi arsitektural khusus untuk *AI Coding Agent*.
+- **UX Skill Lengkap (`.agents/skills/ux-quiz-clarity/`):** `SKILL.md`, `UX-SPEC.md`, `DESIGN-SYS.md`, `INTERACTION.md`, dan `ACCEPTANCE.md`.
+- **`CHANGELOG.md` & `.gitignore`**.
