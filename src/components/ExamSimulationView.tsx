@@ -73,8 +73,9 @@ export function ExamSimulationView({ quiz, onFinish }: ExamSimulationViewProps) 
           <p className="exam-q-prompt">{q.prompt}</p>
           <div className="exam-q-options">
             {q.options.map((opt, optIdx) => (
-              <label key={optIdx} className="exam-option-item">
+              <label key={optIdx} className="exam-option-item" htmlFor={`${q.id}-${optIdx}`}>
                 <input
+                  id={`${q.id}-${optIdx}`}
                   type="radio"
                   name={q.id}
                   checked={answers[q.id] === optIdx}

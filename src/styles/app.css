@@ -121,7 +121,7 @@ body {
   align-items: center;
   gap: 6px;
   cursor: pointer;
-  min-height: 28px;
+  min-height: var(--touch-target);
   padding: 2px 4px;
 }
 
@@ -134,6 +134,8 @@ body {
 }
 
 .btn-sim-pill {
+  min-height: var(--touch-target);
+  min-width: var(--touch-target);
   background: #1e293b;
   color: #f8fafc;
   border: 1px solid #475569;
@@ -145,7 +147,7 @@ body {
 }
 
 .btn-sim-pill.active {
-  background: #0284c7;
+  background: #0369a1;
   border-color: #38bdf8;
 }
 
@@ -180,6 +182,8 @@ body {
 }
 
 .btn-sim-chip {
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
   background: #1e293b;
   color: #e2e8f0;
   border: 1px solid #475569;
@@ -191,7 +195,7 @@ body {
 }
 
 .btn-sim-chip.active {
-  background: #0284c7;
+  background: #0369a1;
   border-color: #38bdf8;
   color: #ffffff;
 }
@@ -537,6 +541,8 @@ body {
 }
 
 .breadcrumb-link-btn {
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
   background: transparent;
   border: none;
   color: var(--color-brand-primary);
@@ -831,7 +837,7 @@ output.status-banner {
   font-weight: 700;
   text-decoration: underline;
   cursor: pointer;
-  min-height: 32px;
+  min-height: var(--touch-target);
   padding: 2px 4px;
 }
 
@@ -1186,7 +1192,7 @@ output.status-banner {
 }
 
 .filter-chip {
-  min-height: 36px;
+  min-height: var(--touch-target);
   padding: 4px 12px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--color-border-subtle);
@@ -1239,7 +1245,7 @@ output.status-banner {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 800;
   padding: 3px 8px;
   border-radius: var(--radius-pill);
@@ -1489,6 +1495,12 @@ dialog.modal-overlay::backdrop {
   .modal-dialog {
     animation: none;
   }
+
+  output.status-banner,
+  .btn-cta,
+  .accordion-chevron {
+    transition: none;
+  }
 }
 
 .modal-header {
@@ -1678,6 +1690,39 @@ dialog.modal-overlay::backdrop {
 /* ==========================================================
    DESKTOP BREAKPOINT (>= 768 px)
    ========================================================== */
+@media (max-width: 767px) and (max-height: 700px) {
+  .simulator-toolbar {
+    padding-block: 0;
+  }
+
+  .view-panel {
+    gap: 4px;
+  }
+
+  .lms-main-content {
+    padding-block: 4px;
+  }
+
+  output.status-banner {
+    gap: 6px;
+    padding: 6px 8px;
+  }
+
+  .card-info-section,
+  .password-box {
+    padding-block: 5px;
+  }
+
+  .info-card {
+    padding-block: 4px;
+  }
+
+  .cta-action-container.sticky-cta-mobile {
+    padding-top: 4px;
+    padding-bottom: max(4px, env(safe-area-inset-bottom));
+  }
+}
+
 @media (min-width: 768px) {
   .drawer-toggle {
     display: none;
@@ -1692,7 +1737,7 @@ dialog.modal-overlay::backdrop {
     background: transparent;
     border: none;
     color: rgba(255, 255, 255, 0.9);
-    min-height: 38px;
+    min-height: var(--touch-target);
     padding: 6px 12px;
     border-radius: var(--radius-sm);
     font-size: 13px;

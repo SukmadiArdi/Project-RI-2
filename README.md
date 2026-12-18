@@ -1,6 +1,10 @@
 # PRD — Quiz Clarity (Eksperimen B: PRD Only + UX Skill)
 ### Perbaikan Kejelasan Informasi & Status pada Halaman Kuis LMS UMM
 
+**Pengujian UX.** Peserta dapat membuka [prototipe Quiz Clarity — Eksperimen B](https://quiz-clarity-eksperimen-b.vercel.app/) melalui browser HP atau desktop tanpa akun. Halaman awal menampilkan detail Quiz 1 MK DPL.
+
+**Untuk moderator.** Buka **Kontrol Simulasi** untuk memilih skenario S1–S9, lalu tutup panel sebelum menyerahkan perangkat kepada peserta. Untuk skenario S2, berikan password demo `dpl2026` kepada peserta sesuai tugas. Muat ulang halaman untuk memulai sesi peserta berikutnya dari kondisi awal. Riwayat interaksi selama sesi hanya tersimpan di memori tab dan terhapus saat halaman dimuat ulang.
+
 > [!NOTE]
 > **Konteks Eksperimen B (UX-Driven / PRD Only + UX Skill):**  
 > Repositori ini terpisah dari repositori **Eksperimen A (Baseline: PRD Only)**. Di repositori ini, dokumen PRD disajikan sebagai `README.md` dan dilengkapi paket **UX Skill lengkap** serta **`AGENTS.md`** sebagai panduan konstruksi terpandu bagi *AI Coding Agent*.

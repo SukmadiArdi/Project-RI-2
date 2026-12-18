@@ -197,11 +197,10 @@ export function resolveQuizStatus(
         ? `${STATUS_TOKENS['password-required'].label} · SEGERA DITUTUP`
         : STATUS_TOKENS['password-required'].label,
       bannerTimerText: `ditutup dalam ${formatCountdown(remainingSeconds)}`,
-      bannerSubtext:
-        'Kuis sudah dibuka. Masukkan password resmi dari dosen tepat di atas tombol mulai.',
+      bannerSubtext: 'Kuis sudah dibuka.',
       ctaText: MICROCOPY.cta.start,
       ctaEnabled: false,
-      ctaReason: 'Masukkan password kuis yang valid di atas untuk mengaktifkan tombol mulai.',
+      ctaReason: 'Periksa password kuis untuk mengaktifkan tombol mulai.',
       showPasswordBlock: true,
       isClosingSoon,
       isTimeInsufficient,

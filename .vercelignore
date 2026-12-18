@@ -1,0 +1,6 @@
+.agents/
+AGENTS.md
+README.md
+CHANGELOG.md
+dist/
+*.tsbuildinfo

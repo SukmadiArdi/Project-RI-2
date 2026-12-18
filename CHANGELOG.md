@@ -6,6 +6,17 @@ Format changelog ini mengacu pada prinsip [Keep a Changelog](https://keepachange
 
 ---
 
+## 2026-12-18 — Deployment untuk pengujian UX
+
+- Menambahkan [skrip Google Forms untuk kuesioner UX](./docs/pengujian-ux/Code.gs) dengan percabangan persetujuan, kendala akses, dan 10 pernyataan SUS.
+- Menerbitkan [Quiz Clarity Eksperimen B](https://quiz-clarity-eksperimen-b.vercel.app/) di Vercel serta menambahkan petunjuk peserta dan moderator ke README.
+- Memperbaiki tata letak pada layar 360×640 agar tombol mulai tidak menutupi kolom password dan tombol **Periksa**.
+- Memperbesar target sentuh pada kontrol simulasi, navigasi, dan filter mata kuliah, serta memperjelas label status pada Dashboard.
+- Menambahkan asosiasi label eksplisit pada pilihan jawaban simulasi dan menyesuaikan transisi tombol, banner, serta akordeon dengan preferensi gerakan pengguna.
+- Build produksi dan 15 tes otomatis lulus. Kesembilan layar diuji melalui alamat publik tanpa login menggunakan Chrome pada ukuran 360×640 dan 1280×800.
+
+---
+
 ## [1.0.0] - 2026-11-29
 
 ### Fase 2: Implementasi Aplikasi Web UX-Driven (`Vite + React + TypeScript`)
