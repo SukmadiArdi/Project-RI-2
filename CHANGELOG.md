@@ -6,9 +6,17 @@ Format changelog ini mengacu pada prinsip [Keep a Changelog](https://keepachange
 
 ---
 
+## 2026-12-19 — Hasil pengujian UX mandiri
+
+- Menganalisis enam respons Google Form pada 18–19 Desember. Rekap kuesioner memuat skor SUS rata-rata 66,25/100 dan distribusi jawaban Q1–Q10.
+- Mencatat temuan tentang syarat akses, hitung mundur, dan ekspektasi setelah pengerjaan beserta prioritas dan rencana uji ulang.
+- Mengatur Git agar mengabaikan folder lokal `docs/`, termasuk data responden, laporan, dan skrip kuesioner.
+
+---
+
 ## 2026-12-18 — Deployment untuk pengujian UX
 
-- Menambahkan [skrip Google Forms untuk kuesioner UX](./docs/pengujian-ux/Code.gs) dengan percabangan persetujuan, kendala akses, dan 10 pernyataan SUS.
+- Menambahkan skrip Google Forms untuk kuesioner UX dengan percabangan persetujuan, kendala akses, dan 10 pernyataan SUS.
 - Menerbitkan [Quiz Clarity Eksperimen B](https://quiz-clarity-eksperimen-b.vercel.app/) di Vercel serta menambahkan petunjuk peserta dan moderator ke README.
 - Memperbaiki tata letak pada layar 360×640 agar tombol mulai tidak menutupi kolom password dan tombol **Periksa**.
 - Memperbesar target sentuh pada kontrol simulasi, navigasi, dan filter mata kuliah, serta memperjelas label status pada Dashboard.
